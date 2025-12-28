@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
             this.gMapControl1 = new GMap.NET.WindowsForms.GMapControl();
             this.btnAgregar = new System.Windows.Forms.Button();
             this.txtLatitud = new System.Windows.Forms.TextBox();
@@ -39,30 +38,10 @@
             this.txtDescripcion = new System.Windows.Forms.TextBox();
             this.lblCategoria = new System.Windows.Forms.Label();
             this.btnEliminar = new System.Windows.Forms.Button();
-            this.ubicacionesBindingSource1 = new System.Windows.Forms.BindingSource(this.components);
-            this.mAPADataSetBindingSource1 = new System.Windows.Forms.BindingSource(this.components);
-            this.ubicacionesBindingSource2 = new System.Windows.Forms.BindingSource(this.components);
-            this.mAPADataSetBindingSource2 = new System.Windows.Forms.BindingSource(this.components);
             this.cboCategoria = new System.Windows.Forms.ComboBox();
-            this.categoriasBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.mAPADataSet = new MapaUbicaciones.MAPADataSet();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.idUbicacionesDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.latitudDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.longitudDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.descripcionDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.categoriaDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.verUbicacionesBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.verUbicacionesTableAdapter = new MapaUbicaciones.MAPADataSetTableAdapters.VerUbicacionesTableAdapter();
-            this.categoriasTableAdapter = new MapaUbicaciones.MAPADataSetTableAdapters.CategoriasTableAdapter();
-            ((System.ComponentModel.ISupportInitialize)(this.ubicacionesBindingSource1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.mAPADataSetBindingSource1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.ubicacionesBindingSource2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.mAPADataSetBindingSource2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.categoriasBindingSource)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.mAPADataSet)).BeginInit();
+            this.txtIdUbicacion = new System.Windows.Forms.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.verUbicacionesBindingSource)).BeginInit();
             this.SuspendLayout();
             // 
             // gMapControl1
@@ -90,6 +69,7 @@
             this.gMapControl1.Size = new System.Drawing.Size(599, 308);
             this.gMapControl1.TabIndex = 0;
             this.gMapControl1.Zoom = 0D;
+            this.gMapControl1.Load += new System.EventHandler(this.gMapControl1_Load);
             // 
             // btnAgregar
             // 
@@ -179,12 +159,12 @@
             this.btnEliminar.TabIndex = 12;
             this.btnEliminar.Text = "Eliminar";
             this.btnEliminar.UseVisualStyleBackColor = true;
+            this.btnEliminar.Click += new System.EventHandler(this.btnEliminar_Click);
             // 
             // cboCategoria
             // 
             this.cboCategoria.AccessibleDescription = "";
             this.cboCategoria.AccessibleName = "";
-            this.cboCategoria.DataSource = this.categoriasBindingSource;
             this.cboCategoria.DisplayMember = "Nombre";
             this.cboCategoria.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboCategoria.FormattingEnabled = true;
@@ -195,83 +175,33 @@
             this.cboCategoria.Tag = "";
             this.cboCategoria.ValueMember = "IdCategoria";
             // 
-            // categoriasBindingSource
-            // 
-            this.categoriasBindingSource.DataMember = "Categorias";
-            this.categoriasBindingSource.DataSource = this.mAPADataSet;
-            // 
-            // mAPADataSet
-            // 
-            this.mAPADataSet.DataSetName = "MAPADataSet";
-            this.mAPADataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
-            // 
             // dataGridView1
             // 
-            this.dataGridView1.AutoGenerateColumns = false;
             this.dataGridView1.BackgroundColor = System.Drawing.SystemColors.Control;
             this.dataGridView1.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.idUbicacionesDataGridViewTextBoxColumn,
-            this.latitudDataGridViewTextBoxColumn,
-            this.longitudDataGridViewTextBoxColumn,
-            this.descripcionDataGridViewTextBoxColumn,
-            this.categoriaDataGridViewTextBoxColumn});
-            this.dataGridView1.DataSource = this.verUbicacionesBindingSource;
             this.dataGridView1.Location = new System.Drawing.Point(410, 379);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.Size = new System.Drawing.Size(547, 150);
             this.dataGridView1.TabIndex = 14;
             this.dataGridView1.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellDoubleClick);
             // 
-            // idUbicacionesDataGridViewTextBoxColumn
+            // txtIdUbicacion
             // 
-            this.idUbicacionesDataGridViewTextBoxColumn.DataPropertyName = "IdUbicaciones";
-            this.idUbicacionesDataGridViewTextBoxColumn.HeaderText = "IdUbicaciones";
-            this.idUbicacionesDataGridViewTextBoxColumn.Name = "idUbicacionesDataGridViewTextBoxColumn";
-            // 
-            // latitudDataGridViewTextBoxColumn
-            // 
-            this.latitudDataGridViewTextBoxColumn.DataPropertyName = "Latitud";
-            this.latitudDataGridViewTextBoxColumn.HeaderText = "Latitud";
-            this.latitudDataGridViewTextBoxColumn.Name = "latitudDataGridViewTextBoxColumn";
-            // 
-            // longitudDataGridViewTextBoxColumn
-            // 
-            this.longitudDataGridViewTextBoxColumn.DataPropertyName = "Longitud";
-            this.longitudDataGridViewTextBoxColumn.HeaderText = "Longitud";
-            this.longitudDataGridViewTextBoxColumn.Name = "longitudDataGridViewTextBoxColumn";
-            // 
-            // descripcionDataGridViewTextBoxColumn
-            // 
-            this.descripcionDataGridViewTextBoxColumn.DataPropertyName = "Descripcion";
-            this.descripcionDataGridViewTextBoxColumn.HeaderText = "Descripcion";
-            this.descripcionDataGridViewTextBoxColumn.Name = "descripcionDataGridViewTextBoxColumn";
-            // 
-            // categoriaDataGridViewTextBoxColumn
-            // 
-            this.categoriaDataGridViewTextBoxColumn.DataPropertyName = "Categoria";
-            this.categoriaDataGridViewTextBoxColumn.HeaderText = "Categoria";
-            this.categoriaDataGridViewTextBoxColumn.Name = "categoriaDataGridViewTextBoxColumn";
-            // 
-            // verUbicacionesBindingSource
-            // 
-            this.verUbicacionesBindingSource.DataMember = "VerUbicaciones";
-            this.verUbicacionesBindingSource.DataSource = this.mAPADataSet;
-            // 
-            // verUbicacionesTableAdapter
-            // 
-            this.verUbicacionesTableAdapter.ClearBeforeFill = true;
-            // 
-            // categoriasTableAdapter
-            // 
-            this.categoriasTableAdapter.ClearBeforeFill = true;
+            this.txtIdUbicacion.Enabled = false;
+            this.txtIdUbicacion.Location = new System.Drawing.Point(66, 31);
+            this.txtIdUbicacion.Name = "txtIdUbicacion";
+            this.txtIdUbicacion.ReadOnly = true;
+            this.txtIdUbicacion.Size = new System.Drawing.Size(139, 20);
+            this.txtIdUbicacion.TabIndex = 15;
+            this.txtIdUbicacion.Visible = false;
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1025, 595);
+            this.Controls.Add(this.txtIdUbicacion);
             this.Controls.Add(this.dataGridView1);
             this.Controls.Add(this.cboCategoria);
             this.Controls.Add(this.btnEliminar);
@@ -287,14 +217,7 @@
             this.Name = "Form1";
             this.Text = "Form1";
             this.Load += new System.EventHandler(this.Form1_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.ubicacionesBindingSource1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.mAPADataSetBindingSource1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.ubicacionesBindingSource2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.mAPADataSetBindingSource2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.categoriasBindingSource)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.mAPADataSet)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.verUbicacionesBindingSource)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -312,22 +235,9 @@
         private System.Windows.Forms.TextBox txtDescripcion;
         private System.Windows.Forms.Label lblCategoria;
         private System.Windows.Forms.Button btnEliminar;
-        private System.Windows.Forms.BindingSource ubicacionesBindingSource2;
-        private System.Windows.Forms.BindingSource ubicacionesBindingSource1;
-        private System.Windows.Forms.BindingSource mAPADataSetBindingSource1;
-        private System.Windows.Forms.BindingSource mAPADataSetBindingSource2;
         private System.Windows.Forms.ComboBox cboCategoria;
         private System.Windows.Forms.DataGridView dataGridView1;
-        private MAPADataSet mAPADataSet;
-        private System.Windows.Forms.BindingSource verUbicacionesBindingSource;
-        private MAPADataSetTableAdapters.VerUbicacionesTableAdapter verUbicacionesTableAdapter;
-        private System.Windows.Forms.DataGridViewTextBoxColumn idUbicacionesDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn latitudDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn longitudDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn descripcionDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn categoriaDataGridViewTextBoxColumn;
-        private System.Windows.Forms.BindingSource categoriasBindingSource;
-        private MAPADataSetTableAdapters.CategoriasTableAdapter categoriasTableAdapter;
+        private System.Windows.Forms.TextBox txtIdUbicacion;
     }
 }
 
